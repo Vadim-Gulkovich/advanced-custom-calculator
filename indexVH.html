@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Hulkovich Vadzim 66745 – Zaawansowany Kalkulator</title>
+  <link rel="stylesheet" href="./stylesheetsVH/style_VH.css">
+  <script src="./scriptsVH/script_VH.js" defer></script>
+  <style>
+    /* Небольшие стили, если нет внешнего файла */
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .navVH { margin-bottom: 12px; }
+    .navVH button { margin-right: 6px; padding: 6px 10px; }
+    .sekcjaVH { margin-top: 10px; }
+    .hiddenVH { display: none; }
+    #selectOperatorVH { margin: 0 8px; }
+    table { border-collapse: collapse; width: 100%; max-width: 700px; }
+    th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+    #wynikVH { width: 140px; }
+  </style>
+</head>
+<body onload="startKalkulatorVH()">
+
+  <h1>Hulkovich Vadzim – Zaawansowany Kalkulator</h1>
+
+  <div class="navVH">
+    <button onclick="doKalkulatoraVH()">Kalkulator</button>
+    <button onclick="doOperatorowVH()">Operatory</button>
+    <button onclick="zobaczHistorieVH()">Historia</button>
+  </div>
+
+  <div id="calcVH" class="sekcjaVH">
+    <h2>Kalkulator</h2>
+    <input type="number" id="liczba1VH" placeholder="Liczba 1">
+    <select id="selectOperatorVH"></select>
+    <input type="number" id="liczba2VH" placeholder="Liczba 2">
+    <button onclick="obliczVH()">=</button>
+    <input type="text" id="wynikVH" readonly placeholder="Wynik">
+  </div>
+
+  <div id="operatorsVH" class="sekcjaVH hiddenVH">
+    <h2>Zarządzaj operatorami</h2>
+
+    <div>
+      <h3>Aktualne operatory:</h3>
+      <ul id="listaOperatorowVH"></ul>
+    </div>
+
+    <div>
+      <h3>Dostępne do dodania:</h3>
+      <select id="selectAllVH"></select>
+      <button onclick="dodajOperatorVH()">Dodaj operator</button>
+    </div>
+
+    <div>
+      <h3>Dostępne do usuwania:</h3>
+      <select id="selectRemoveVH"></select>
+      <button onclick="usunOperatorVH()">Usuń operator</button>
+    </div>
+  </div>
+
+  <div id="historyVH" class="sekcjaVH hiddenVH">
+    <h2>Historia obliczeń</h2>
+    <table id="memoryObliczeniaVH">
+      <thead>
+        <tr>
+          <th>Liczba 1</th>
+          <th>Operator</th>
+          <th>Liczba 2</th>
+          <th>Wynik</th>
+          <th>Usuń</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button onclick="wyczyscHistorieVH()">Wyczyść historię</button>
+  </div>
+
+</body>
+</html>
